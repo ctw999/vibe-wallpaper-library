@@ -147,3 +147,6 @@ body.immersive #download{display:none}
   h1{font-size:19px;gap:6px}
   h1 img{width:32px;height:32px}
 }
+
+.preview-cover{position:absolute;left:calc(50% - 50vmax);top:calc(50% - 50vmax);width:100vmax;height:100vmax;object-fit:cover;pointer-events:none;z-index:2;background:#0a0c18}
+body:has(#player:not([hidden])){overflow:hidden}

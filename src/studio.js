@@ -1,4 +1,5 @@
 import './studio.css'
+import {previewTransition} from './preview-transition.js'
 import {downloadScenes} from './export.js'
 
 const standalone=document.body.dataset.scene
@@ -206,9 +207,11 @@ function frame(now){
   }
   raf=requestAnimationFrame(frame)
 }
+const transition=previewTransition($('home'),$('player'))
 function route(){
   const key=standalone||location.hash.slice(1)
   if(active===key)return
+  const previous=active
   if(!active)scroll=scrollY
   stopCamera()
   $('bridge').hidden=true
@@ -218,13 +221,16 @@ function route(){
   for(const dialog of document.querySelectorAll('dialog[open]'))dialog.close()
   if(immersive())full(false)
   active=Object.hasOwn(library,key)?key:''
-  $('home').hidden=!!active
-  $('player').hidden=!active
+  if(!active){
+    $('home').hidden=false
+    scrollTo(0,scroll)
+  }
+  const card=previous&&active?null:$('card-'+(active||previous))
+  const moving=transition(standalone?null:card?.querySelector('img'),!!active)
   engine=null
   if(!active){
     if($('music').getAttribute('aria-pressed')==='true')$('music').click()
     document.title='金城壁纸'
-    scrollTo(0,scroll)
     return
   }
   const night=active==='night',scene=library[active]
@@ -233,13 +239,22 @@ function route(){
   document.title=scene.name+' · 金城壁纸'
   for(const id of ['green','photos','burst','add'])$(id).hidden=night
   $('night').hidden=$('replay').hidden=!night
+  if(moving&&!controllers[active]){
+    // Submit the cover animation before compiling the first WebGL scene.
+    $('player').inert=true
+    raf=requestAnimationFrame(()=>{raf=requestAnimationFrame(startScene)})
+  }else startScene()
+}
+function startScene(){
+  $('player').inert=false
+  const night=active==='night'
   try{
     engine=controllers[active]??=night?createNight($('night')):createGreen($('green'),photos)
     if(night)engine.replay(prefs.opening)
     title.hidden=true
     last=next=0
     resize()
-    raf=requestAnimationFrame(frame)
+    frame(performance.now())
   }catch(error){
     console.error(error)
     if(standalone)return explain('无法启动动态预览','请使用支持 WebGL 2 的新版浏览器并开启硬件加速。')
