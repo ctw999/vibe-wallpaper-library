@@ -6,7 +6,7 @@ import assert from 'node:assert/strict'
 const studio=process.argv.includes('--studio')
 const tablet=studio||process.argv.includes('--tablet')
 const entry=studio?'src/studio.js':'src/main.js'
-const mark=studio?'studio.svg':'noel.svg'
+const mark=studio?'jincheng.png':'noel.svg'
 const {output}=await build({
   configFile:false,
   mode:'standalone',
@@ -25,7 +25,7 @@ assert.equal(scripts.length,1)
 assert.equal(styles.length,1)
 assert.equal(output.length,2)
 const js=scripts[0].code.replace(/<\/script/gi,'<\\/script')
-const logo='data:image/svg+xml;base64,'+readFileSync('public/'+mark).toString('base64')
+const logo=(studio?'data:image/png;base64,':'data:image/svg+xml;base64,')+readFileSync('public/'+mark).toString('base64')
 
 // Only decode the chosen runtime after camera permission is granted.
 const wasm='node_modules/@mediapipe/tasks-vision/wasm/vision_wasm_internal'

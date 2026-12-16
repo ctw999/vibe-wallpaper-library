@@ -210,14 +210,14 @@ function route(){
   engine=null
   if(!active){
     if($('music').getAttribute('aria-pressed')==='true')$('music').click()
-    document.title='流光壁纸'
+    document.title='金城壁纸'
     scrollTo(0,scroll)
     return
   }
   const night=active==='night',scene=library[active]
   $('name').textContent=scene.name
   $('hint').textContent=scene.hint
-  document.title=scene.name+' · 流光壁纸'
+  document.title=scene.name+' · 金城壁纸'
   for(const id of ['green','photos','burst','add'])$(id).hidden=night
   $('night').hidden=$('replay').hidden=!night
   try{
