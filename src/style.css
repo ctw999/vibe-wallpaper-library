@@ -1,0 +1,121 @@
+@import '@fontsource/great-vibes/latin-400.css';
+@import '@fontsource/cormorant-garamond/latin-500.css';
+
+:root {
+  --gold: #ffda93;
+  --rim: #f5d18a50;
+  --glass: #061b19ca;
+  color-scheme: dark;
+  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: #fff2d3;
+  background: #01090b;
+}
+* {box-sizing:border-box}
+body {margin:0; overflow:hidden; user-select:none}
+main, #scene, #photos {position:absolute; inset:0; overflow:hidden}
+#scene {width:100%; height:100%; touch-action:none;cursor:grab}
+#scene:active {cursor:grabbing}
+button {font:inherit;color:inherit;background:none;border:0;cursor:pointer; padding:0; transition:background .22s, color .22s, border-color .22s}
+button:focus-visible {outline:2px solid #ffe3a5; outline-offset:3px}
+svg {width:21px;height:21px;fill:none;stroke:var(--gold);stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+header,.tools,.brand,button,nav,footer,.hint,h1 {display:flex;align-items:center;justify-content:center}
+header {
+  position:absolute; top:max(3.7vh,env(safe-area-inset-top)); left:3.1vw; right:3.1vw;
+  justify-content:space-between;pointer-events:none;
+}
+.brand {font:500 36px/.9 "Cormorant Garamond",serif;gap:9px;letter-spacing:.4px;color:#ffe2a8}
+.brand img {width:34px; margin-top:-4px}
+.tools {gap:14px; pointer-events:auto}
+.circle {width:44px;height:44px; border:1px solid var(--rim);border-radius:50%;background:#06161590;backdrop-filter:blur(9px)}
+.circle[aria-pressed=true], nav button[aria-pressed=true] {background:#daa74a26}
+h1 {
+  position:absolute; width:100%;top:4.5%;margin:0;pointer-events:none;
+  font:400 min(9.5vh, 10.4vw)/1.32 "Great Vibes",cursive;
+  white-space:nowrap;gap:.32em;
+}
+h1 span {
+  padding:0 .16em;
+  background:linear-gradient(165deg,#d39741 4%,#ffde95 25%,#fff4c9 43%,#ffce76 58%,#fff1c4 73%,#d59740);
+  background-clip:text; color:transparent;
+  filter:drop-shadow(0 0 12px #ffb43c50);
+}
+h1:before,h1:after {
+  content:'';height:.32em;width:1.44em;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 135 30' fill='%23fddb93'%3E%3Cpath d='M0 15 91 14v2ZM100 0Q101 14 111 15Q101 16 100 30Q99 16 89 15Q99 14 100 0M109 15l13-1 5-2 5 3-5 3-5-2Z'/%3E%3Ccircle cx='78' cy='15' r='2.5'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+h1:after {transform:scaleX(-1)}
+footer {position:absolute;bottom:max(2.6vh,env(safe-area-inset-bottom));width:100%;flex-direction:column;gap:clamp(10px,1.7vh,20px); pointer-events:none}
+nav {
+  pointer-events:auto; border-radius:40px; padding:6px;
+  background:linear-gradient(180deg,#112c26d9,#061713e6);
+  border:1px solid #ebc47780; box-shadow:0 10px 40px #0007, inset 0 0 18px #d9b3630c;
+  backdrop-filter:blur(16px);
+}
+nav > * {
+  border-radius:28px;position:relative;gap:10px;padding:0 clamp(20px,2.3vw,40px);
+  height:clamp(40px,5.55vh,52px); font-size:15px;letter-spacing:1.3px
+}
+nav > * + *:before {content:'';height:40%;width:1px;background:var(--rim);position:absolute;left:0}
+.hint {gap:13px;font-size:12px;letter-spacing:1.5px;color:#e6dfc5ac;text-shadow:0 1px 6px #000}
+.hint i {display:block; width:3px;height:3px;background:#dbbe83ab;border-radius:50%}
+#toast,dialog {background:var(--glass);backdrop-filter:blur(14px);border:1px solid var(--rim);border-radius:18px}
+.hint[hidden], #status:not([hidden]) + .hint {display:none}
+#toast {position:absolute;bottom:18%;left:50%;transform:translate(-50%,12px);padding:10px 18px;opacity:0;pointer-events:none;text-align:center;font-size:14px;transition:.28s;width:max-content;max-width:90vw}
+#toast.visible {opacity:1;transform:translate(-50%,0)}
+#photos {pointer-events:none}
+.photo {position:absolute;pointer-events:auto;border:3px solid #ffecc6;background:#ffecc6;border-radius:4px;box-shadow:0 0 14px #ffbe5770,0 6px 16px #0007;will-change:transform}
+.photo img {width:100%;height:100%;object-fit:cover;pointer-events:none}
+dialog {padding:12px;color:inherit;max-width:94vw}
+dialog::backdrop {background:#000b;backdrop-filter:blur(7px)}
+#preview {display:block;margin:auto;max-width:85vw;max-height:72dvh;border-radius:9px}
+dialog div {display:flex;justify-content:center;gap:10px;margin-top:12px}
+dialog button {font-size:14px;padding:10px 14px;border-radius:24px;border:1px solid var(--rim)}
+#close {background:#ffe1a0;color:#11261d}
+@media (hover:hover) {
+  nav > *:hover,.circle:hover,#remove:hover {background:#ffdb862b; border-color:var(--gold);color:white}
+  .photo:hover {box-shadow:0 0 22px #ffcb6a}
+}
+@media (min-width:681px) and (max-aspect-ratio: 6/5) {
+  h1 {font-size:min(8vh, 8.7vw);top:7.5%}
+  h1:before,h1:after {width:.8em}
+}
+@media (max-width:680px) {
+  header {left:5vw;right:5vw;top:max(20px,env(safe-area-inset-top))}
+  .brand {font-size:28px;gap:6px}
+  .brand img {width:26px}
+  .circle {width:37px;height:37px}
+  .tools {gap:9px}
+  h1 {top:11%;font-size:min(11.2vw,7.5vh);gap:0}
+  h1:before,h1:after {width:.86em}
+  nav > * {font-size:clamp(11px,3.4vw,15px);letter-spacing:.4px;gap:6px;padding:0;width:29.8vw}
+  nav {padding:4px}
+  svg {width:18px;height:18px}
+  .hint {font-size:11px;letter-spacing:.6px;gap:9px}
+  footer {bottom:max(3.5vh,env(safe-area-inset-bottom))}
+}
+@media (max-height:580px) {
+  nav > * {height:32px;font-size:13px}
+  nav {padding:3px}
+  .hint {display:none}
+  .circle {width:34px;height:34px}
+  h1 {top:3%;font-size:min(9vh,7.3vw)}
+  .brand {font-size:26px}
+  .brand img {width:24px}
+}
+.immersive footer, .immersive .brand, .immersive #music {visibility:hidden}
+.immersive #screen {opacity:.6}
+
+.file-control {position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer}
+.file-control[hidden] {display:none}
+.file-control:focus-within {outline:2px solid #ffe3a5;outline-offset:3px}
+.file-control input {position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+#help {width:min(390px,90vw);padding:24px;background:#08211ffe}
+#help h2 {font-size:19px;font-weight:500;letter-spacing:1px;color:var(--gold);margin:0}
+#help p {white-space:pre-line;line-height:1.75;font-size:15px;color:#efe8d8}
+#help div {justify-content:flex-end}
+#help .file-control {padding:10px 16px;border:1px solid var(--rim);border-radius:25px;font-size:14px}
+#dismiss {background:var(--gold);color:#05241d;padding:10px 20px}
+@media (pointer:coarse) {
+  nav > * {min-height:44px}
+  nav button, .file-control {touch-action:manipulation}
+}

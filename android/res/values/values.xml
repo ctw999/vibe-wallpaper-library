@@ -1,0 +1,13 @@
+<resources>
+    <string name="app">流光壁纸</string>
+    <string name="night">极光焰夜</string>
+    <string name="night_description">极光下的红金圣诞树，轻触夜空绽放烟花。</string>
+    <string name="tree">流光圣诞树</string>
+    <string name="description">轻触圣诞树，让翡翠绿与金色的星光散开或汇聚。</string>
+    <style name="Theme" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#0B0D16</item>
+        <item name="android:statusBarColor">#0B0D16</item>
+        <item name="android:navigationBarColor">#0B0D16</item>
+        <item name="android:colorAccent">#BAADFF</item>
+    </style>
+</resources>

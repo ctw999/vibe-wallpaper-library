@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b0d16">
+  <link rel="icon" href="./studio.svg">
+  <title>流光壁纸</title>
+</head>
+<body>
+<main id="home">
+  <header>
+    <h1><img src="./studio.svg" alt="">流光壁纸</h1>
+    <div class="tools">
+      <button class="primary" id="export" disabled>导出</button>
+      <button id="settings" aria-label="壁纸设置"><i data-icon="tune"></i><span>壁纸设置</span></button>
+    </div>
+  </header>
+  <nav aria-label="筛选壁纸">
+    <button id="all" aria-pressed="true">全部壁纸 <b></b></button>
+    <button id="favorites" aria-pressed="false">我的收藏 <b>0</b></button>
+  </nav>
+  <div id="tiles"></div>
+  <section id="empty" hidden>
+    <i data-icon="heart"></i>
+    <h2>还没有收藏的壁纸</h2><p>点按封面上的爱心即可收藏</p>
+    <button id="browse"><i data-icon="grid"></i>浏览全部壁纸</button>
+  </section>
+</main>
+<main id="player" hidden>
+  <div id="stage">
+    <canvas id="green" aria-label="流光圣诞树" hidden></canvas>
+    <canvas id="night" aria-label="极光焰夜" hidden></canvas>
+    <canvas id="bridge" aria-hidden="true" hidden></canvas>
+    <img id="greeting" alt="Merry Christmas" draggable="false">
+    <div id="photos"></div>
+    <button class="round" id="back" aria-label="返回画廊" title="返回画廊"><i data-icon="back"></i></button>
+    <aside>
+      <button class="round" id="download" aria-label="导出 HTML" title="导出 HTML"><i data-icon="download"></i></button>
+      <button class="round" id="music" aria-pressed="false" aria-label="播放音乐" title="播放音乐"><i data-icon="music"></i></button>
+      <button class="round" id="screen" aria-label="全屏预览" title="全屏预览"><i data-icon="expand"></i></button>
+    </aside>
+    <div id="status" role="status" hidden></div>
+  </div>
+  <footer>
+    <div class="about"><h2 id="name"></h2><p id="hint"></p></div>
+    <div class="actions">
+      <button class="round" id="adjust" title="壁纸设置" aria-label="壁纸设置"><i data-icon="tune"></i></button>
+      <button id="gesture" aria-pressed="false"><i data-icon="hand"></i><span>开启手势</span></button>
+      <label id="add" class="file-control">
+        <i data-icon="photo"></i><span>添加照片</span>
+        <input id="files" type="file" accept="image/*" multiple aria-label="添加照片">
+      </label>
+      <button id="burst" class="primary" aria-pressed="false"><i data-icon="star"></i><span>散开粒子</span></button>
+      <button id="replay" class="primary"><i data-icon="again"></i><span>重播开场</span></button>
+    </div>
+  </footer>
+</main>
+<div id="toast" role="status"></div>
+<dialog id="options" aria-labelledby="optionsTitle">
+  <header><h2 id="optionsTitle">壁纸设置</h2><button id="dismissOptions" class="round" aria-label="关闭"><i data-icon="close"></i></button></header>
+  <section id="nightOptions">
+    <p>烟花密度</p>
+    <div class="choices" data-key="density"><button data-value="0">舒缓</button><button data-value="1">标准</button><button data-value="2">密集</button></div>
+    <label>播放开场动画<input type="checkbox" name="opening" role="switch"></label>
+  </section>
+  <p>通用帧率上限</p>
+  <div class="choices" data-key="fps"><button data-value="20">20 帧</button><button data-value="30">30 帧</button><button data-value="60">60 帧</button></div>
+  <label>显示圣诞祝福<input type="checkbox" name="greeting" role="switch"></label>
+  <label>触控互动<input type="checkbox" name="touch" role="switch"></label>
+  <label>黑屏兼容模式<input type="checkbox" name="compat" role="switch"></label>
+  <button class="primary" id="done">完成</button>
+</dialog>
+<dialog id="help" aria-labelledby="help-title">
+  <h2 id="help-title"></h2><p id="help-message"></p>
+  <div>
+    <label class="file-control" id="single-picker" hidden>从文件选择<input type="file" id="single" aria-label="从文件选择一张照片"></label>
+    <button class="primary" id="dismiss">知道了</button>
+  </div>
+</dialog>
+<dialog id="viewer" aria-label="查看照片">
+  <img id="preview" alt="照片大图"><div><button id="remove">移除照片</button><button class="primary" id="close">返回圣诞树</button></div>
+</dialog>
+<script type="module" src="/src/studio.js"></script>
+</body>
+</html>

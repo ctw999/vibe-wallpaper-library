@@ -1,0 +1,3 @@
+<wallpaper xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/night_description" android:thumbnail="@drawable/night"
+    android:settingsActivity="noel.tree.MainActivity"/>

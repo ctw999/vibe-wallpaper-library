@@ -1,0 +1,17 @@
+node_modules/
+dist/
+public/vision/wasm/
+.DS_Store
+android/build/
+android/.signing/
+
+release/
+*.apk
+/public/standalone.html
+*.idsig
+.env
+.env.*
+!.env.example
+*.p12
+*.jks
+*.keystore
