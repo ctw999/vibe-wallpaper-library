@@ -126,8 +126,21 @@ for(const [key,d] of Object.entries(library)){
   card.append(pick)
   $('tiles').append(card)
 }
-$('all').onclick=$('browse').onclick=()=>{favorites=false;refresh()}
-$('favorites').onclick=()=>{favorites=true;refresh()}
+let filterAnimation
+function switchFilter(next){
+  if(next===favorites)return
+  filterAnimation?.cancel()
+  favorites=next
+  refresh()
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return
+  const panel=$('empty').hidden?$('tiles'):$('empty')
+  filterAnimation=panel.animate([
+    {opacity:.45,transform:'translateX('+(next?12:-12)+'px)'},
+    {opacity:1,transform:'translateX(0)'}
+  ],{duration:240,easing:'cubic-bezier(.22,1,.36,1)'})
+}
+$('all').onclick=$('browse').onclick=()=>switchFilter(false)
+$('favorites').onclick=()=>switchFilter(true)
 refresh()
 function syncOptions(){
   for(const btn of document.querySelectorAll('[data-value]')){
